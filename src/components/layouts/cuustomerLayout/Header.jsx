@@ -30,7 +30,7 @@ import {
 } from "@mui/icons-material";
 import { Link } from "react-router";
 import SearchBar from "../../../common/Search";
-import Nav from "../../../pages/Nav";
+import Nav from "../../../pages/customer/Nav";
 
 const Header = () => {
   const [open, setOpen] = useState(false);

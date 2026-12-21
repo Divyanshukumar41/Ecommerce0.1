@@ -31,9 +31,9 @@ import ProductList from "./ProductList";
 import { useDispatch, useSelector } from "react-redux";
 import { useEffect, useState } from "react";
 
-import { fetchProducts } from "../redux/customerSlices/productSlice";
+import { fetchProducts } from "../../redux/customerSlices/productSlice";
 import { useSearchParams } from "react-router";
-import GlobalLoader from "../common/Loader";
+import GlobalLoader from "../../common/Loader";
 
 const DEFAULT_LIMIT = 20;
 

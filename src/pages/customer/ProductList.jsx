@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import { useDispatch, useSelector } from "react-redux";
-import { fetchProducts } from "../redux/customerSlices/productSlice";
+import { fetchProducts } from "../../redux/customerSlices/productSlice";
 import ProductCard from "./ProductCard";
 
 // const products = [

@@ -16,7 +16,7 @@ import {
 
 import { Link } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchCategoryTree } from "../redux/customerSlices/categorySlice";
+import { fetchCategoryTree } from "../../redux/customerSlices/categorySlice";
 
 const getChildren = (category) =>
     category?.children ||
