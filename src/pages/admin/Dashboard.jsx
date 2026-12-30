@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 import {
   Avatar,
   Box,
@@ -15,28 +17,13 @@ import {
   TableHead,
   TableRow,
   LinearProgress,
+  Divider,
 } from "@mui/material";
+
 import {
-  WifiTethering,
-  Groups,
-  FilterAlt,
-  RocketLaunch,
-  Assessment,
-  Settings,
-  //   HelpOutline,
-  Search,
-  Notifications,
-  Menu as MenuIcon,
-  Close,
-  ExpandMore,
-  FileDownload,
-  Share,
   People,
   Visibility,
   ExitToApp,
-  AccountCircle,
-  Tune,
-  CreditCard,
   Timer,
   TrendingUp,
   TrendingDown,
@@ -44,6 +31,9 @@ import {
   Link as LinkIcon,
   Email,
   LinkedIn,
+  RocketLaunch,
+  FileDownload,
+  Share,
 } from "@mui/icons-material";
 
 import {
@@ -54,12 +44,11 @@ import {
   CartesianGrid,
   Tooltip,
   ResponsiveContainer,
-  Legend,
 } from "recharts";
-import { useState } from "react";
 
 const Dashboard = () => {
   const [range, setRange] = useState(30);
+
   const stats = [
     {
       title: "Unique visitors",
@@ -67,6 +56,8 @@ const Dashboard = () => {
       change: "12.4%",
       icon: <People />,
       positive: true,
+      color: "#6366f1",
+      bg: "#eef2ff",
     },
     {
       title: "Page views",
@@ -74,6 +65,8 @@ const Dashboard = () => {
       change: "8.1%",
       icon: <Visibility />,
       positive: true,
+      color: "#0ea5e9",
+      bg: "#e0f2fe",
     },
     {
       title: "Bounce rate",
@@ -81,6 +74,8 @@ const Dashboard = () => {
       change: "2.1 pts",
       icon: <ExitToApp />,
       positive: true,
+      color: "#10b981",
+      bg: "#d1fae5",
     },
     {
       title: "Average visit",
@@ -88,6 +83,8 @@ const Dashboard = () => {
       change: "14s",
       icon: <Timer />,
       positive: true,
+      color: "#f59e0b",
+      bg: "#fef3c7",
     },
   ];
 
@@ -142,6 +139,7 @@ const Dashboard = () => {
       up: true,
     },
   ];
+
   const chartData = {
     7: [
       { date: "Tue", visitors: 1958, previous: 1691 },
@@ -152,6 +150,7 @@ const Dashboard = () => {
       { date: "Sun", visitors: 1472, previous: 1323 },
       { date: "Mon", visitors: 1996, previous: 1707 },
     ],
+
     30: [
       { date: "Sep 27", visitors: 1039, previous: 1179 },
       { date: "Sep 28", visitors: 1671, previous: 1508 },
@@ -184,6 +183,7 @@ const Dashboard = () => {
       { date: "Oct 25", visitors: 1472, previous: 1128 },
       { date: "Oct 26", visitors: 1996, previous: 1731 },
     ],
+
     90: [
       { date: "Jul 28", visitors: 8774, previous: 8199 },
       { date: "Aug 4", visitors: 8955, previous: 8255 },
@@ -201,314 +201,645 @@ const Dashboard = () => {
     ],
   };
 
-  const selectedData = chartData[range];
-
   const chartSummary = {
     7: ["12,286", "9.3%"],
     30: ["48,290", "12.4%"],
     90: ["131,640", "17.0%"],
   };
+
+  const selectedData = chartData[range];
+
+  const cardStyle = {
+    height: "100%",
+    borderRadius: "16px",
+    border: "1px solid #e5e7eb",
+    boxShadow: "0 2px 10px rgba(15,23,42,0.03)",
+    transition: "all 0.25s ease",
+    "&:hover": {
+      boxShadow: "0 8px 24px rgba(15,23,42,0.07)",
+      transform: "translateY(-2px)",
+    },
+  };
+
   return (
     <Box
       component="main"
       sx={{
-        maxWidth: 1500,
-        mx: "auto",
-        px: { xs: 2, sm: 3, lg: 4 },
-        py: 4,
+        minHeight: "100vh",
+        
+        px: { xs: 2, sm: 3, md: 4, lg: 5 },
+        py: { xs: 3, md: 4 },
       }}
     >
-      {/* Page Header */}
-      <Stack
+      <Box
         sx={{
+          maxWidth: 1500,
+          mx: "auto",
           display: "flex",
-          flexDirection: "row",
-          justifyContent: "space-between",
+          flexDirection: "column",
+          gap: 4,
         }}
-        // spacing={2}
       >
-        <Box>
-          <Stack
-            direction="row"
-            alignItems="center"
-            spacing={1.5}
-            flexWrap="wrap"
-          >
-            <Typography variant="h4" fontWeight={700}>
-              Overview
+        {/* Header */}
+
+        <Stack
+          direction="row"
+          justifyContent="space-between"
+          alignItems="center"
+          spacing={2}
+          mb={4}
+          sx={{
+            width: "100%",
+            flexWrap: "wrap",
+            display: "flex",
+            justifyContent: "space-between",
+          }}
+        >
+          <Box sx={{ minWidth: 0 }}>
+            <Stack direction="row" alignItems="center" spacing={1.5}>
+              <Typography
+                variant="h4"
+                sx={{
+                  fontWeight: 700,
+                  color: "#111827",
+                  letterSpacing: "-1px",
+                  fontSize: { xs: 22, sm: 32 },
+                }}
+              >
+                Overview
+              </Typography>
+
+              <Chip
+                size="small"
+                label="128 online now"
+                sx={{
+                  bgcolor: "#dcfce7",
+                  color: "#15803d",
+                  fontWeight: 700,
+                  borderRadius: "7px",
+                }}
+              />
+            </Stack>
+
+            <Typography variant="body2" sx={{ color: "#64748b", mt: 1 }}>
+              lumora.com · Sep 27 – Oct 26, 2026 · Updated 2 min ago
             </Typography>
-            <Chip size="small" color="success" label="● 128 online now" />
+          </Box>
+
+          <Stack direction="row" spacing={1.5} sx={{ flexShrink: 0 }}>
+            <Button
+              variant="outlined"
+              color="inherit"
+              startIcon={<FileDownload />}
+              sx={{
+                borderColor: "#e2e8f0",
+                color: "#334155",
+                borderRadius: "9px",
+                textTransform: "none",
+                fontWeight: 600,
+                px: 2,
+                py: 1,
+              }}
+            >
+              Export
+            </Button>
+
+            <Button
+              variant="contained"
+              startIcon={<Share />}
+              sx={{
+                bgcolor: "#18181b",
+                borderRadius: "9px",
+                textTransform: "none",
+                fontWeight: 600,
+                px: 2,
+                py: 1,
+                boxShadow: "none",
+                "&:hover": { bgcolor: "#333" },
+              }}
+            >
+              Share report
+            </Button>
           </Stack>
-
-          <Typography variant="body2" color="text.secondary" mt={1}>
-            lumora.com · Sep 27 – Oct 26, 2026 · Updated 2 min ago
-          </Typography>
-        </Box>
-
-        <Stack direction="row" spacing={1}>
-          <Button
-            variant="outlined"
-            color="inherit"
-            startIcon={<FileDownload />}
-          >
-            Export
-          </Button>
-          <Button variant="contained" startIcon={<Share />}>
-            Share report
-          </Button>
         </Stack>
-      </Stack>
 
-      {/* Stats */}
-      <Grid
-        container
-        spacing={2}
-        sx={{ mt: 2, display: "flex", justifyContent: "space-around" }}
-      >
-        {stats.map((stat) => (
-          <Grid item xs={12} sm={6} xl={3} key={stat.title}>
-            <Card variant="outlined" sx={{ height: "100%" }}>
-              <CardContent>
-                <Stack direction="row" justifyContent="space-between">
-                  <Typography color="text.secondary" fontSize={14}>
-                    {stat.title}
-                  </Typography>
-                  <Avatar
-                    variant="rounded"
+        {/* Statistics */}
+
+        <Grid
+          container
+          spacing={2.5}
+          mb={3}
+          sx={{
+            width: "100%",
+            flexWrap: "wrap",
+            display: "flex",
+            justifyContent: "space-between",
+          }}
+        >
+          {stats.map((stat) => (
+            <Grid item xs={12} sm={6} lg={3} key={stat.title}>
+              <Card variant="outlined" sx={cardStyle}>
+                <CardContent sx={{ p: 2.5, "&:last-child": { pb: 2.5 } }}>
+                  <Stack
+                    direction="row"
+                    justifyContent="space-between"
+                    alignItems="center"
+                  >
+                    <Typography
+                      sx={{
+                        color: "#64748b",
+                        fontSize: 14,
+                        fontWeight: 600,
+                      }}
+                    >
+                      {stat.title}
+                    </Typography>
+
+                    <Avatar
+                      variant="rounded"
+                      sx={{
+                        width: 42,
+                        height: 42,
+                        bgcolor: stat.bg,
+                        color: stat.color,
+                        borderRadius: "12px",
+                      }}
+                    >
+                      {stat.icon}
+                    </Avatar>
+                  </Stack>
+
+                  <Typography
                     sx={{
-                      width: 34,
-                      height: 34,
-                      bgcolor: "action.hover",
-                      color: "text.primary",
+                      fontSize: { xs: 27, md: 30 },
+                      fontWeight: 800,
+                      color: "#111827",
+                      mt: 2,
+                      letterSpacing: "-1px",
                     }}
                   >
-                    {stat.icon}
-                  </Avatar>
+                    {stat.value}
+                  </Typography>
+
+                  <Stack
+                    direction="row"
+                    alignItems="center"
+                    spacing={1}
+                    mt={1.5}
+                    flexWrap="wrap"
+                  >
+                    <Chip
+                      size="small"
+                      icon={stat.positive ? <TrendingUp /> : <TrendingDown />}
+                      label={stat.change}
+                      sx={{
+                        bgcolor: "#dcfce7",
+                        color: "#15803d",
+                        fontWeight: 700,
+                        height: 25,
+                        "& .MuiChip-icon": {
+                          color: "#15803d",
+                        },
+                      }}
+                    />
+
+                    <Typography sx={{ fontSize: 11, color: "#94a3b8" }}>
+                      vs prior 30 days
+                    </Typography>
+                  </Stack>
+                </CardContent>
+              </Card>
+            </Grid>
+          ))}
+        </Grid>
+
+        {/* Chart and Sources */}
+
+        <Grid
+          container
+          spacing={2.5}
+          mb={3}
+          sx={{
+            width: "100%",
+            flexWrap: "wrap",
+            display: "flex",
+            justifyContent: "space-between",
+          }}
+        >
+          {/* Visitors Chart */}
+
+          <Grid item xs={12} lg={8} >
+            <Card variant="outlined" sx={{width: "650px"}}>
+              <CardContent sx={{ p: { xs: 2, sm: 3 } }}>
+                <Stack
+                  direction={{ xs: "column", sm: "row" }}
+                  justifyContent="space-between"
+                  alignItems={{ xs: "flex-start", sm: "center" }}
+                  spacing={2}
+                >
+                  <Box>
+                    <Typography
+                      sx={{
+                        fontSize: 18,
+                        fontWeight: 800,
+                        color: "#111827",
+                      }}
+                    >
+                      Visitors
+                    </Typography>
+
+                    <Typography
+                      variant="body2"
+                      sx={{ color: "#64748b", mt: 0.5 }}
+                    >
+                      <Box
+                        component="span"
+                        sx={{ fontWeight: 800, color: "#111827" }}
+                      >
+                        {chartSummary[range][0]}
+                      </Box>{" "}
+                      in the last {range} days,
+                      <Box
+                        component="span"
+                        sx={{
+                          color: "#16a34a",
+                          fontWeight: 700,
+                          ml: 0.5,
+                        }}
+                      >
+                        up {chartSummary[range][1]}
+                      </Box>
+                    </Typography>
+                  </Box>
+
+                  <Stack
+                    direction="row"
+                    spacing={0.5}
+                    sx={{
+                      bgcolor: "#f1f5f9",
+                      p: 0.5,
+                      borderRadius: "9px",
+                    }}
+                  >
+                    {[7, 30, 90].map((day) => (
+                      <Button
+                        key={day}
+                        size="small"
+                        onClick={() => setRange(day)}
+                        sx={{
+                          textTransform: "none",
+                          fontWeight: 700,
+                          minWidth: 65,
+                          borderRadius: "7px",
+                          fontSize: 12,
+                          color: range === day ? "#fff" : "#64748b",
+                          bgcolor: range === day ? "#18181b" : "transparent",
+                          "&:hover": {
+                            bgcolor: range === day ? "#333" : "#e2e8f0",
+                          },
+                        }}
+                      >
+                        {day} days
+                      </Button>
+                    ))}
+                  </Stack>
                 </Stack>
 
-                <Typography variant="h4" fontWeight={700} mt={1}>
-                  {stat.value}
+                {/* Chart Legend */}
+
+                <Stack direction="row" spacing={2.5} mt={3} mb={1}>
+                  <Stack direction="row" alignItems="center" spacing={1}>
+                    <Box
+                      sx={{
+                        width: 9,
+                        height: 9,
+                        bgcolor: "#6366f1",
+                        borderRadius: "50%",
+                      }}
+                    />
+                    <Typography sx={{ fontSize: 12, color: "#64748b" }}>
+                      This period
+                    </Typography>
+                  </Stack>
+
+                  <Stack direction="row" alignItems="center" spacing={1}>
+                    <Box
+                      sx={{
+                        width: 18,
+                        borderTop: "2px dashed #94a3b8",
+                      }}
+                    />
+                    <Typography sx={{ fontSize: 12, color: "#64748b" }}>
+                      Previous period
+                    </Typography>
+                  </Stack>
+                </Stack>
+
+                <Box sx={{ width: "100%", height: 290, mt: 2 }}>
+                  <ResponsiveContainer width="100%" height="100%">
+                    <AreaChart
+                      data={selectedData}
+                      margin={{
+                        top: 10,
+                        right: 10,
+                        left: -15,
+                        bottom: 0,
+                      }}
+                    >
+                      <defs>
+                        <linearGradient
+                          id="visitorGradient"
+                          x1="0"
+                          y1="0"
+                          x2="0"
+                          y2="1"
+                        >
+                          <stop
+                            offset="0%"
+                            stopColor="#6366f1"
+                            stopOpacity={0.22}
+                          />
+                          <stop
+                            offset="100%"
+                            stopColor="#6366f1"
+                            stopOpacity={0}
+                          />
+                        </linearGradient>
+                      </defs>
+
+                      <CartesianGrid
+                        stroke="#f1f5f9"
+                        strokeDasharray="4 4"
+                        vertical={false}
+                      />
+
+                      <XAxis
+                        dataKey="date"
+                        axisLine={false}
+                        tickLine={false}
+                        tick={{
+                          fontSize: 11,
+                          fill: "#94a3b8",
+                        }}
+                        dy={10}
+                        interval="preserveStartEnd"
+                      />
+
+                      <YAxis
+                        axisLine={false}
+                        tickLine={false}
+                        tick={{
+                          fontSize: 11,
+                          fill: "#94a3b8",
+                        }}
+                      />
+
+                      <Tooltip
+                        contentStyle={{
+                          borderRadius: 12,
+                          border: "1px solid #e2e8f0",
+                          boxShadow: "0 5px 20px rgba(0,0,0,0.08)",
+                          fontSize: 12,
+                        }}
+                      />
+
+                      <Area
+                        type="monotone"
+                        dataKey="previous"
+                        stroke="#cbd5e1"
+                        strokeWidth={2}
+                        strokeDasharray="5 5"
+                        fill="none"
+                        dot={false}
+                      />
+
+                      <Area
+                        type="monotone"
+                        dataKey="visitors"
+                        stroke="#6366f1"
+                        strokeWidth={2.5}
+                        fill="url(#visitorGradient)"
+                        activeDot={{
+                          r: 5,
+                          strokeWidth: 0,
+                          fill: "#6366f1",
+                        }}
+                      />
+                    </AreaChart>
+                  </ResponsiveContainer>
+                </Box>
+              </CardContent>
+            </Card>
+          </Grid>
+
+          {/* Top Sources */}
+          <Grid item xs={12} lg={4}>
+            <Card variant="outlined" sx={cardStyle}>
+              <CardContent sx={{ p: 3 }}>
+                <Typography
+                  sx={{
+                    fontSize: 18,
+                    fontWeight: 800,
+                    color: "#111827",
+                  }}
+                >
+                  Top sources
                 </Typography>
 
-                <Stack direction="row" alignItems="center" spacing={1} mt={2}>
-                  <Chip
-                    size="small"
-                    color="success"
-                    icon={stat.positive ? <TrendingUp /> : <TrendingDown />}
-                    label={stat.change}
-                  />
-                  <Typography variant="caption" color="text.secondary">
-                    vs prior 30 days
-                  </Typography>
+                <Typography variant="body2" sx={{ color: "#94a3b8", mt: 0.5 }}>
+                  Visitors by where they came from
+                </Typography>
+
+                <Divider sx={{ my: 2.5, borderColor: "#f1f5f9" }} />
+
+                <Stack spacing={2.5}>
+                  {sources.map((source, index) => (
+                    <Box key={source.name}>
+                      <Stack
+                        direction="row"
+                        justifyContent="space-between"
+                        alignItems="center"
+                        mb={1}
+                      >
+                        <Stack
+                          direction="row"
+                          alignItems="center"
+                          spacing={1.2}
+                        >
+                          <Avatar
+                            sx={{
+                              width: 32,
+                              height: 32,
+                              bgcolor: "#f1f5f9",
+                              color: "#64748b",
+                            }}
+                          >
+                            {source.icon}
+                          </Avatar>
+
+                          <Typography
+                            sx={{
+                              fontSize: 13,
+                              fontWeight: 600,
+                              color: "#334155",
+                            }}
+                          >
+                            {source.name}
+                          </Typography>
+                        </Stack>
+
+                        <Typography
+                          sx={{
+                            fontSize: 13,
+                            fontWeight: 700,
+                            color: "#111827",
+                          }}
+                        >
+                          {source.value.toLocaleString()}
+                        </Typography>
+                      </Stack>
+
+                      <LinearProgress
+                        variant="determinate"
+                        value={source.percent}
+                        sx={{
+                          height: 7,
+                          borderRadius: 10,
+                          bgcolor: "#f1f5f9",
+                          "& .MuiLinearProgress-bar": {
+                            borderRadius: 10,
+                            bgcolor: index === 0 ? "#6366f1" : "#94a3b8",
+                          },
+                        }}
+                      />
+                    </Box>
+                  ))}
                 </Stack>
               </CardContent>
             </Card>
           </Grid>
-        ))}
-      </Grid>
-
-      {/* Chart and Sources */}
-      <Grid
-        container
-        spacing={2}
-        sx={{ mt: 1, display: "flex", justifyContent: "space-around" }}
-      >
-        <Grid item xs={12} xl={8}>
-          <Card variant="outlined" sx={{ height: "100%" }}>
-            <CardContent>
-              <Stack
-                direction={{ xs: "column", sm: "row" }}
-                justifyContent="space-between"
-                spacing={2}
-              >
-                <Box>
-                  <Typography variant="h6" fontWeight={700}>
-                    Visitors
-                  </Typography>
-                  <Typography variant="body2" color="text.secondary">
-                    <b>{chartSummary[range][0]}</b> in the last {range} days,
-                    <Box component="span" color="success.main" ml={0.5}>
-                      up {chartSummary[range][1]}
-                    </Box>
-                  </Typography>
-                </Box>
-
-                <Stack direction="row" spacing={0.5}>
-                  {[7, 30, 90].map((day) => (
-                    <Button
-                      key={day}
-                      size="small"
-                      variant={range === day ? "contained" : "text"}
-                      color="inherit"
-                      onClick={() => setRange(day)}
-                    >
-                      {day} days
-                    </Button>
-                  ))}
-                </Stack>
-              </Stack>
-
-              <Stack direction="row" spacing={2} mt={3} mb={2}>
-                <Typography variant="caption">● This period</Typography>
-                <Typography variant="caption" color="text.secondary">
-                  ┄ Previous period
-                </Typography>
-              </Stack>
-
-              <Box sx={{ width: "100%", height: 270 }}>
-                <ResponsiveContainer>
-                  <AreaChart data={selectedData}>
-                    <defs>
-                      <linearGradient
-                        id="visitorGradient"
-                        x1="0"
-                        y1="0"
-                        x2="0"
-                        y2="1"
-                      >
-                        <stop
-                          offset="0%"
-                          stopColor="#18181b"
-                          stopOpacity={0.18}
-                        />
-                        <stop
-                          offset="100%"
-                          stopColor="#18181b"
-                          stopOpacity={0}
-                        />
-                      </linearGradient>
-                    </defs>
-                    <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                    <XAxis
-                      dataKey="date"
-                      tick={{ fontSize: 11 }}
-                      interval="preserveStartEnd"
-                    />
-                    <YAxis tick={{ fontSize: 11 }} />
-                    <Tooltip />
-                    <Area
-                      type="monotone"
-                      dataKey="previous"
-                      stroke="#a3a3a3"
-                      strokeDasharray="5 5"
-                      fill="none"
-                    />
-                    <Area
-                      type="monotone"
-                      dataKey="visitors"
-                      stroke="#18181b"
-                      strokeWidth={2}
-                      fill="url(#visitorGradient)"
-                    />
-                  </AreaChart>
-                </ResponsiveContainer>
-              </Box>
-            </CardContent>
-          </Card>
         </Grid>
 
-        {/* Sources */}
-        <Grid item xs={12} xl={4}>
-          <Card variant="outlined" sx={{ height: "100%" }}>
-            <CardContent>
-              <Typography variant="h6" fontWeight={700}>
-                Top sources
-              </Typography>
-              <Typography variant="body2" color="text.secondary">
-                Visitors by where they came from
-              </Typography>
+        {/* Top Pages */}
 
-              <Stack spacing={2.3} mt={3}>
-                {sources.map((source) => (
-                  <Box key={source.name}>
-                    <Stack
-                      direction="row"
-                      justifyContent="space-between"
-                      mb={0.8}
-                    >
-                      <Stack direction="row" alignItems="center" spacing={1}>
-                        {source.icon}
-                        <Typography fontSize={14} fontWeight={500}>
-                          {source.name}
-                        </Typography>
-                      </Stack>
-                      <Typography fontSize={14} fontWeight={600}>
-                        {source.value.toLocaleString()}
-                      </Typography>
-                    </Stack>
-                    <LinearProgress
-                      variant="determinate"
-                      value={source.percent}
-                      sx={{
-                        height: 7,
-                        borderRadius: 5,
-                        bgcolor: "action.hover",
-                        "& .MuiLinearProgress-bar": {
-                          bgcolor: "text.primary",
-                          borderRadius: 5,
-                        },
-                      }}
-                    />
-                  </Box>
-                ))}
-              </Stack>
-            </CardContent>
-          </Card>
-        </Grid>
-      </Grid>
+        <Card
+          variant="outlined"
+          sx={{
+            ...cardStyle,
+            overflow: "hidden",
+          }}
+        >
+          <CardContent sx={{ p: 3, pb: 2 }}>
+            <Typography
+              sx={{
+                fontSize: 18,
+                fontWeight: 800,
+                color: "#111827",
+              }}
+            >
+              Top pages
+            </Typography>
 
-      {/* Top Pages */}
-      <Card variant="outlined" sx={{ mt: 2 }}>
-        <CardContent sx={{ pb: 1 }}>
-          <Typography variant="h6" fontWeight={700}>
-            Top pages
-          </Typography>
-          <Typography variant="body2" color="text.secondary">
-            The pages visited most in the last 30 days
-          </Typography>
-        </CardContent>
+            <Typography variant="body2" sx={{ color: "#94a3b8", mt: 0.5 }}>
+              The pages visited most in the last 30 days
+            </Typography>
+          </CardContent>
 
-        <TableContainer>
-          <Table size="medium">
-            <TableHead>
-              <TableRow sx={{ bgcolor: "action.hover" }}>
-                <TableCell>Page</TableCell>
-                <TableCell align="right">Visitors</TableCell>
-                <TableCell align="right">Views</TableCell>
-                <TableCell align="right">Bounce rate</TableCell>
-                <TableCell align="right">Change</TableCell>
-              </TableRow>
-            </TableHead>
-
-            <TableBody>
-              {pages.map((page) => (
-                <TableRow hover key={page.page}>
-                  <TableCell>
-                    <Typography
-                      fontFamily="monospace"
-                      fontSize={13}
-                      fontWeight={500}
-                    >
-                      {page.page}
-                    </Typography>
-                  </TableCell>
-                  <TableCell align="right">{page.visitors}</TableCell>
-                  <TableCell align="right">{page.views}</TableCell>
-                  <TableCell align="right">{page.bounce}</TableCell>
-                  <TableCell align="right">
-                    <Chip
-                      size="small"
-                      color={page.up ? "success" : "error"}
-                      icon={page.up ? <TrendingUp /> : <TrendingDown />}
-                      label={page.change}
-                    />
-                  </TableCell>
+          <TableContainer sx={{ overflowX: "auto" }}>
+            <Table sx={{ minWidth: 700 }}>
+              <TableHead>
+                <TableRow
+                  sx={{
+                    bgcolor: "#f8fafc",
+                    "& th": {
+                      color: "#64748b",
+                      fontSize: 12,
+                      fontWeight: 700,
+                      py: 1.8,
+                      borderColor: "#f1f5f9",
+                      whiteSpace: "nowrap",
+                    },
+                  }}
+                >
+                  <TableCell>Page</TableCell>
+                  <TableCell align="right">Visitors</TableCell>
+                  <TableCell align="right">Views</TableCell>
+                  <TableCell align="right">Bounce rate</TableCell>
+                  <TableCell align="right">Change</TableCell>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </TableContainer>
-      </Card>
+              </TableHead>
+
+              <TableBody>
+                {pages.map((page) => (
+                  <TableRow
+                    hover
+                    key={page.page}
+                    sx={{
+                      "& td": {
+                        py: 2,
+                        borderColor: "#f1f5f9",
+                      },
+                      "&:last-child td": {
+                        borderBottom: 0,
+                      },
+                    }}
+                  >
+                    <TableCell>
+                      <Typography
+                        sx={{
+                          fontFamily: "monospace",
+                          fontSize: 12,
+                          fontWeight: 600,
+                          color: "#334155",
+                          whiteSpace: "nowrap",
+                        }}
+                      >
+                        {page.page}
+                      </Typography>
+                    </TableCell>
+
+                    <TableCell align="right">
+                      <Typography sx={{ fontSize: 13, fontWeight: 600 }}>
+                        {page.visitors}
+                      </Typography>
+                    </TableCell>
+
+                    <TableCell align="right">
+                      <Typography sx={{ fontSize: 13, color: "#475569" }}>
+                        {page.views}
+                      </Typography>
+                    </TableCell>
+
+                    <TableCell align="right">
+                      <Typography sx={{ fontSize: 13, color: "#475569" }}>
+                        {page.bounce}
+                      </Typography>
+                    </TableCell>
+
+                    <TableCell align="right">
+                      <Chip
+                        size="small"
+                        icon={page.up ? <TrendingUp /> : <TrendingDown />}
+                        label={page.change}
+                        sx={{
+                          height: 26,
+                          fontSize: 11,
+                          fontWeight: 700,
+                          bgcolor: page.up ? "#dcfce7" : "#fee2e2",
+                          color: page.up ? "#15803d" : "#dc2626",
+                          "& .MuiChip-icon": {
+                            color: "inherit",
+                          },
+                        }}
+                      />
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </TableContainer>
+        </Card>
+      </Box>
     </Box>
   );
 };

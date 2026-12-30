@@ -1,14 +1,15 @@
 
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { getAllProducts } from "../../services/productApi";
+
+import { commonApi } from "../../services/commonApi";
 
 export const fetchProducts = createAsyncThunk(
     "products/fetchProducts",
 
-    async (params, { rejectWithValue }) => {
+    async (config, { rejectWithValue }) => {
         try {
-            const response = await getAllProducts(params);
-            return response
+            const response = await commonApi(config);
+            return response.data
 
         } catch (error) {
             return rejectWithValue(

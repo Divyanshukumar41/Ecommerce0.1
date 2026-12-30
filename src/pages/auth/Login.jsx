@@ -14,16 +14,18 @@ import {
 import { Layers, Google, GitHub } from "@mui/icons-material";
 
 import { Formik, Form } from "formik";
-import { Link as RouterLink, useNavigate } from "react-router";
+import { Link as RouterLink, useLocation, useNavigate } from "react-router";
 import { useDispatch } from "react-redux";
 
 import "../../css/Login.css";
 
 import { loginfetched } from "../../redux/authSlices/loginSlice";
+import { authRedirect } from "../../utils/authRedirect";
 
 export default function Login() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const location = useLocation();
 
   // Redux State
   // const { error } = useSelector((state) => state.login);
@@ -34,7 +36,7 @@ export default function Login() {
   };
 
   // Handle Submit
-  const handleSubmit = async (values) => {
+  const handleSubmit = async (values, { resetForm }) => {
     try {
       const response = await dispatch(loginfetched(values)).unwrap();
       localStorage.setItem("user", JSON.stringify(response.data.user));
@@ -42,16 +44,21 @@ export default function Login() {
       localStorage.setItem("refreshToken", response.data.refreshToken);
       localStorage.setItem("role", response.data.user.roleId.name);
       const role = response.data.user.roleId.name;
+      resetForm(initialValues);
+      // const handleCheckout = () => {
+      //     const token = localStorage.getItem("accessToken");
 
-      const roleRoutes = {
-        Admin: "/admin/dashboard",
-        Seller: "/seller/dashboard",
-        User: "/",
-        Delivery: "/delivery/dashboard",
-        Warehouse: "/warehouse/dashboard",
-        Manager: "/warehouse/dashboard",
-      };
-      const redirectPath = roleRoutes[role] || "/";
+      //     if (token) {
+      //       navigate("/checkout");
+      //     } else {
+      //       navigate("/auth/login", {
+      //         state: {
+      //           from: "/checkout",
+      //         },
+      //       });
+      //     }
+      //   };
+      const redirectPath = authRedirect(location, role);
 
       navigate(redirectPath, { replace: true });
     } catch (error) {
@@ -67,11 +74,19 @@ export default function Login() {
         {/* Logo */}
 
         <Box className="login-logo">
-          <Box className="logo-icon">
-            <Layers />
-          </Box>
-
-          <Typography className="logo-text">Lumora</Typography>
+          <Typography
+            variant="h5"
+            component="a"
+            href="/"
+            sx={{
+              fontWeight: 800,
+              color: "primary.main",
+              textDecoration: "none",
+              whiteSpace: "nowrap",
+            }}
+          >
+            ShopZone
+          </Typography>
         </Box>
 
         {/* Login Form */}

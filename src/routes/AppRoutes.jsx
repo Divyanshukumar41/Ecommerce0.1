@@ -10,6 +10,8 @@ import AdminLayout from "../components/layouts/admin/AdminLayout";
 import Dashboard from "../pages/admin/Dashboard";
 import ProtectedRoleBaseRoute from "./ProtectedRoleBaseRoute";
 import { roles } from "../utils/role";
+import Cart from "../pages/customer/Cart";
+import Checkout from "../pages/customer/Checkout";
 
 const ProductFilterPage = lazy(
   () => import("../pages/customer/ProductFilterPage"),
@@ -37,6 +39,28 @@ const router = createBrowserRouter([
             <ProductFilterPage />
           </Suspense>
         ),
+      },
+      {
+        path: "cart",
+        element: (
+          <Suspense fallback={<LinearDeterminate />}>
+            <Cart />
+          </Suspense>
+        ),
+      },
+      {
+        path: "/",
+        element: <ProtectedRoleBaseRoute allowedRoles={["Customer"]} />,
+        children: [
+          {
+            path: "checkout",
+            element: (
+              <Suspense fallback={<LinearDeterminate />}>
+                <Checkout />
+              </Suspense>
+            ),
+          },
+        ],
       },
     ],
   },

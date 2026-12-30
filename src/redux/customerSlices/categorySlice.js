@@ -1,10 +1,9 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit"
-import { getCategoryList } from "../../services/productApi"
-import { getCategoryTree } from "../../services/categoryApi"
+import { commonApi } from "../../services/commonApi"
 
 export const fetchCategoryTree = createAsyncThunk("categoryTree/fetchCategoryTree", async () => {
     try {
-        const response = await getCategoryTree()
+        const response = await commonApi({ method: "get", url: "/categories/tree" })
         return response.data
     } catch (error) {
         return rejectWithValue(error.response || error.message)

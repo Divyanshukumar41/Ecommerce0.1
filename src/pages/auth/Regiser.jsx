@@ -3,10 +3,15 @@ import {
   Button,
   Checkbox,
   Container,
+  FormControl,
   FormControlLabel,
   Grid,
+  InputAdornment,
+  InputLabel,
   Link,
+  MenuItem,
   Paper,
+  Select,
   Stack,
   TextField,
   Typography,
@@ -15,9 +20,62 @@ import {
 import { Link as RouterLink } from "react-router";
 import { Form, Formik } from "formik";
 import { registerSchema } from "../../../schema/RegisterSchema";
-import { registerApi } from "../../services/authApi";
+import { commonApi } from "../../services/commonApi";
 
 const Register = () => {
+  const countries = [
+    { iso: "IN", name: "India", code: "+91" },
+    { iso: "US", name: "USA", code: "+1" },
+    { iso: "GB", name: "UK", code: "+44" },
+    { iso: "AE", name: "UAE", code: "+971" },
+    { iso: "CA", name: "Canada", code: "+1" },
+    { iso: "AU", name: "Australia", code: "+61" },
+  ];
+  const phoneInputStyle = {
+    "& .MuiOutlinedInput-root": {
+      borderRadius: 2,
+      backgroundColor: "#fff",
+      transition: "all 0.3s ease",
+      height: 42,
+
+      "& fieldset": {
+        borderColor: "#cbd5e1",
+      },
+
+      "&:hover fieldset": {
+        borderColor: "#64748b",
+      },
+
+      "&.Mui-focused fieldset": {
+        borderColor: "#2563eb",
+        borderWidth: "1.5px",
+      },
+    },
+
+    "& .MuiInputLabel-root": {
+      fontSize: 13,
+      color: "#64748b",
+    },
+
+    "& .MuiInputLabel-root.Mui-focused": {
+      color: "#2563eb",
+    },
+
+    "& .MuiOutlinedInput-input": {
+      fontSize: 13,
+      padding: "10px 12px",
+    },
+
+    "& .MuiSelect-select": {
+      fontSize: 13,
+      padding: "10px 12px",
+    },
+
+    "& .MuiFormHelperText-root": {
+      fontSize: 11,
+      marginLeft: 0,
+    },
+  };
   const initialValues = {
     firstName: "",
     lastName: "",
@@ -25,6 +83,9 @@ const Register = () => {
     phone: "",
     password: "",
     confirmPassword: "",
+    termsAccepted: false,
+    countryCode: "+91",
+    phone: "",
   };
 
   const inputStyle = {
@@ -52,8 +113,19 @@ const Register = () => {
     <Formik
       initialValues={initialValues}
       validationSchema={registerSchema}
-      onSubmit={async (values) => {
-        await registerApi(values);
+      onSubmit={async (values, { resetForm }) => {
+        try {
+          const obj = {
+            method: "post",
+            url: "/auth/register",
+            data: values,
+          };
+          await commonApi(obj);
+          console.log(values);
+          resetForm(initialValues);
+        } catch (error) {
+          console.log("Registration failed:", error);
+        }
       }}
     >
       {({
@@ -218,19 +290,49 @@ const Register = () => {
                           sx={inputStyle}
                         />
 
-                        <TextField
-                          fullWidth
-                          size="small"
-                          type="tel"
-                          name="phone"
-                          label="Mobile No."
-                          value={values.phone}
-                          onChange={handleChange}
-                          onBlur={handleBlur}
-                          error={Boolean(touched.phone && errors.phone)}
-                          helperText={touched.phone && errors.phone}
-                          sx={inputStyle}
-                        />
+                        <Stack direction="row" spacing={1.5} width="100%">
+                          <FormControl
+                            size="small"
+                            sx={{
+                              ...phoneInputStyle,
+                              width: "35%",
+                              flexShrink: 0,
+                            }}
+                          >
+                            <InputLabel>Code</InputLabel>
+
+                            <Select
+                              name="countryCode"
+                              value={values.countryCode}
+                              onChange={handleChange}
+                              onBlur={handleBlur}
+                              label="Code"
+                            >
+                              {countries.map((country) => (
+                                <MenuItem
+                                  key={country.iso}
+                                  value={country.code}
+                                >
+                                  {country.code}
+                                </MenuItem>
+                              ))}
+                            </Select>
+                          </FormControl>
+
+                          <TextField
+                            fullWidth
+                            size="small"
+                            type="tel"
+                            name="phone"
+                            label="Mobile No."
+                            value={values.phone}
+                            onChange={handleChange}
+                            onBlur={handleBlur}
+                            error={Boolean(touched.phone && errors.phone)}
+                            helperText={touched.phone && errors.phone}
+                            sx={phoneInputStyle}
+                          />
+                        </Stack>
                       </Box>
 
                       {/* Password */}
@@ -276,6 +378,9 @@ const Register = () => {
                           control={
                             <Checkbox
                               size="small"
+                              name="termsAccepted"
+                              checked={values.termsAccepted}
+                              onChange={handleChange}
                               sx={{
                                 color: "#cbd5e1",
                                 "&.Mui-checked": {
@@ -309,6 +414,7 @@ const Register = () => {
                         fullWidth
                         type="submit"
                         variant="contained"
+                        disabled={!values.termsAccepted}
                         sx={{
                           py: 1.3,
                           borderRadius: 1,

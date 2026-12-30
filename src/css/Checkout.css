@@ -1,0 +1,585 @@
+* {
+  box-sizing: border-box;
+}
+
+.checkout-page {
+  min-height: 100vh;
+  padding: 40px 20px;
+  background: #f7f8fc;
+  color: #202435;
+}
+
+.checkout-container {
+  width: 100%;
+  max-width: 1440px;
+  margin: auto;
+  animation: checkoutFade 0.45s ease both;
+}
+
+/* Progress steps */
+
+.checkout-progress {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 650px;
+  margin-bottom: 35px;
+}
+
+.checkout-step {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  gap: 9px;
+  color: #9298a8;
+}
+
+.step-icon {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #dfe2eb;
+  border-radius: 50%;
+  background: #fff;
+  color: #9298a8;
+}
+
+.step-icon svg {
+  font-size: 18px;
+}
+
+.step-icon.completed,
+.checkout-step.active .step-icon {
+  color: #fff;
+  background: #2563eb;
+  border-color: #2563eb;
+}
+
+.step-label {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  white-space: nowrap;
+}
+
+.checkout-step.active,
+.checkout-step:has(.completed) {
+  color: #2563eb;
+}
+
+.step-line {
+  flex: 1;
+  height: 1px;
+  min-width: 15px;
+  margin: 0 8px;
+  background: #dfe2eb;
+}
+
+/* Main layout */
+
+.checkout-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 350px;
+  align-items: start;
+  gap: 25px;
+}
+
+.checkout-main {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+
+.checkout-section,
+.summary-card {
+  border: 1px solid #eaebf1 !important;
+  border-radius: 14px !important;
+  background: #fff !important;
+  box-shadow: 0 4px 18px rgba(30, 35, 70, 0.035) !important;
+}
+
+.checkout-section .MuiCardContent-root {
+  padding: 25px !important;
+}
+
+.section-heading {
+  margin-bottom: 22px;
+}
+
+.section-heading h6 {
+  font-size: 19px;
+  font-weight: 700;
+  color: #202435;
+  margin-bottom: 5px;
+}
+
+.section-heading p {
+  font-size: 12px;
+  color: #9298a8;
+}
+
+/* Form */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 19px 16px;
+}
+
+.form-grid .MuiInputBase-root,
+.additional-address .MuiInputBase-root,
+.voucher-controls .MuiInputBase-root {
+  border-radius: 9px;
+  background: #fff;
+  font-size: 13px;
+}
+
+.form-grid .MuiInputLabel-root,
+.additional-address .MuiInputLabel-root {
+  font-size: 13px;
+}
+
+.form-grid .MuiOutlinedInput-notchedOutline,
+.additional-address .MuiOutlinedInput-notchedOutline {
+  border-color: #e5e7ef;
+}
+
+.form-grid .Mui-focused .MuiOutlinedInput-notchedOutline,
+.additional-address .Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: #2563eb !important;
+  border-width: 1px !important;
+}
+
+.add-address-btn {
+  margin-top: 22px !important;
+  min-height: 38px !important;
+  border-radius: 8px !important;
+  border-color: #e1e2ed !important;
+  color: #2563eb !important;
+  text-transform: none !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}
+
+.add-address-btn:hover {
+  background: #f5f4ff !important;
+  border-color: #2563eb !important;
+}
+
+.additional-address {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+  animation: checkoutFade 0.25s ease both;
+}
+
+/* Payment and delivery options */
+
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.checkout-option {
+  cursor: pointer;
+  border: 1px solid #e8e9f0 !important;
+  border-radius: 10px !important;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease !important;
+}
+
+.checkout-option:hover {
+  border-color: #aaa5f1 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(99, 91, 219, 0.07) !important;
+}
+
+.checkout-option.selected {
+  border-color: #2563eb !important;
+  background: #f8f7ff !important;
+  box-shadow: 0 0 0 1px #2563eb inset !important;
+}
+
+.option-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 15px 10px !important;
+}
+
+.option-content:last-child {
+  padding-bottom: 15px !important;
+}
+
+.option-content .MuiRadio-root {
+  padding: 0;
+  color: #a7a9b6;
+}
+
+.option-content .MuiRadio-root.Mui-checked {
+  color: #2563eb;
+}
+
+.option-icon {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  color: #2563eb;
+  background: #efeeff;
+}
+
+.option-icon svg {
+  font-size: 19px;
+}
+
+.option-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.option-title {
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  line-height: 1.5 !important;
+  color: #303448;
+}
+
+.option-description {
+  margin-top: 5px !important;
+  font-size: 10px !important;
+  line-height: 1.5 !important;
+  color: #9298a8;
+}
+
+.option-check {
+  color: #2563eb;
+  font-size: 17px !important;
+}
+
+/* Voucher */
+
+.voucher-controls {
+  max-width: 480px;
+}
+
+.apply-btn {
+  min-width: 100px !important;
+  border-radius: 8px !important;
+  background: #2563eb !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  box-shadow: none !important;
+}
+
+.apply-btn:hover,
+.payment-btn:hover {
+  background: #5149c3 !important;
+}
+
+.voucher-message {
+  margin-top: 10px !important;
+  font-size: 12px !important;
+}
+
+.voucher-message.success,
+.saving-value {
+  color: #15966a !important;
+}
+
+.voucher-message.error {
+  color: #dc4545 !important;
+}
+
+.voucher-hint {
+  margin-top: 9px !important;
+  font-size: 11px !important;
+  color: #9298a8;
+}
+
+/* Order summary */
+
+.checkout-sidebar {
+  position: sticky;
+  top: 20px;
+  min-width: 0;
+}
+
+.summary-card {
+  border-radius: 14px !important;
+}
+
+.summary-card .MuiCardContent-root {
+  padding: 23px !important;
+}
+
+.summary-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.summary-heading h6 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.summary-heading p {
+  font-size: 11px;
+  color: #9298a8;
+}
+
+.summary-heading .MuiChip-root {
+  font-size: 10px;
+  color: #15966a;
+  background: #eaf8f2;
+}
+
+.summary-heading .MuiChip-icon {
+  color: #15966a;
+  font-size: 14px;
+}
+
+.summary-rows {
+  padding: 10px 0;
+  gap: 17px;
+}
+
+.summary-row,
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.summary-row p {
+  font-size: 12px;
+  color: #777d8e;
+}
+
+.summary-row p:last-child {
+  color: #303448;
+  font-weight: 600;
+}
+
+.summary-row .saving-value {
+  color: #15966a !important;
+}
+
+.total-row {
+  padding: 20px 0;
+}
+
+.total-row p:first-child {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.total-row p:last-child {
+  font-size: 22px;
+  font-weight: 800;
+  color: #2563eb;
+}
+
+.terms-checkbox {
+  margin: 0 0 12px !important;
+}
+
+.terms-checkbox .MuiCheckbox-root {
+  padding: 5px;
+  color: #9298a8;
+}
+
+.terms-checkbox .MuiCheckbox-root.Mui-checked {
+  color: #2563eb;
+}
+
+.terms-checkbox .MuiFormControlLabel-label {
+  font-size: 11px;
+  color: #777d8e;
+}
+
+.payment-btn {
+  min-height: 45px !important;
+  border-radius: 9px !important;
+  background: #2563eb !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  text-transform: none !important;
+  box-shadow: 0 5px 12px rgba(99, 91, 219, 0.2) !important;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease !important;
+}
+
+.payment-btn:hover {
+  transform: translateY(-2px);
+}
+
+.secure-note {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin-top: 15px;
+  color: #15966a;
+}
+
+.secure-note svg {
+  font-size: 14px;
+}
+
+.secure-note p {
+  font-size: 10px;
+  color: #9298a8;
+}
+
+.account-note {
+  margin-top: 18px !important;
+  font-size: 11px !important;
+  line-height: 1.7 !important;
+  color: #9298a8;
+  text-align: center;
+}
+
+.account-note .MuiButton-root {
+  min-width: auto;
+  padding: 0 3px;
+  font-size: 11px;
+  text-transform: none;
+  color: #2563eb;
+}
+
+/* Small animations */
+
+@keyframes checkoutFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 1100px) {
+  .checkout-layout {
+    grid-template-columns: minmax(0, 1fr) 310px;
+    gap: 18px;
+  }
+
+  .options-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 850px) {
+  .checkout-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .checkout-sidebar {
+    position: static;
+  }
+
+  .options-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .checkout-page {
+    padding: 22px 12px;
+  }
+
+  .checkout-progress {
+    margin-bottom: 22px;
+  }
+
+  .checkout-step {
+    gap: 5px;
+  }
+
+  .step-icon {
+    width: 27px;
+    height: 27px;
+    min-width: 27px;
+  }
+
+  .step-icon svg {
+    font-size: 15px;
+  }
+
+  .step-label {
+    font-size: 10px !important;
+  }
+
+  .step-line {
+    margin: 0 4px;
+  }
+
+  .checkout-section .MuiCardContent-root,
+  .summary-card .MuiCardContent-root {
+    padding: 17px !important;
+  }
+
+  .form-grid,
+  .additional-address {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .options-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading h6 {
+    font-size: 17px;
+  }
+
+  .summary-heading h6 {
+    font-size: 17px;
+  }
+
+  .total-row p:last-child {
+    font-size: 20px;
+  }
+
+  .voucher-controls {
+    width: 100%;
+  }
+
+  .apply-btn {
+    width: 100%;
+    min-height: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

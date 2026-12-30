@@ -1,14 +1,18 @@
 
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { loginApi } from "../../services/authApi";
+import { commonApi } from "../../services/commonApi";
 
 // Async Thunk
 export const loginfetched = createAsyncThunk(
   "auth/login",
   async (formData, { rejectWithValue }) => {
     try {
-      const response = await loginApi(formData);
-
+      const obj = {
+        method: "post",
+        url: "/auth/login",
+        data: formData
+      }
+      const response = await commonApi(obj);
       return response.data;
     } catch (error) {
       return rejectWithValue(

@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchProducts } from "../../redux/customerSlices/productSlice";
 import ProductCard from "./ProductCard";
+import ApiState from "../../common/ApiState";
 
 // const products = [
 //     {
@@ -85,27 +86,33 @@ import ProductCard from "./ProductCard";
 // ];
 
 const ProductList = () => {
-
-    const [wishlist, setWishlist] = useState([]);
-    const [cart, setCart] = useState([]);
-    const [hasMore, setHasMore] = useState(false);
-    const { products, filters } = useSelector((state) => state.products.data);
-    // const limit = 20
-    // const skipRef = useRef(0)
-    const dispatch = useDispatch()
-    const fetchData = async () => {
-        try {
-            await dispatch(fetchProducts()).unwrap()
-        } catch (error) {
-            console.log("API Error:", error)
-        }
+  const [wishlist, setWishlist] = useState([]);
+  const [cart, setCart] = useState([]);
+  const [hasMore, setHasMore] = useState(false);
+  const { data, filters, error } = useSelector((state) => state.products);
+  // const limit = 20
+  // const skipRef = useRef(0)
+  const dispatch = useDispatch();
+  const fetchData = async () => {
+    try {
+      await dispatch(
+        fetchProducts({
+          method: "get",
+          url: "/products-search-new",
+        }),
+      ).unwrap();
+    } catch (error) {
+      console.log("API Error:", error);
     }
-    useEffect(() => {
-        fetchData()
-    }, [])
-    return (
-        <ProductCard data={products} wishlist={wishlist} cart={cart} />
-    );
+  };
+  useEffect(() => {
+    fetchData();
+  }, []);
+  return (
+    <ApiState error={""} onRetry={fetchData}>
+      <ProductCard data={data.products} wishlist={wishlist} cart={cart} />
+    </ApiState>
+  );
 };
 
 export default ProductList;

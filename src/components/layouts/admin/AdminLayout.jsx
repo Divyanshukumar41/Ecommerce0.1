@@ -65,18 +65,12 @@ import {
   LinkedIn,
 } from "@mui/icons-material";
 
-
 import { Outlet } from "react-router";
 
 const drawerWidth = 256;
 
 const navigation = [
-  { label: "Overview", icon: <Dashboard /> },
-  { label: "Realtime", icon: <WifiTethering />, count: "128" },
-  { label: "Audiences", icon: <Groups /> },
-  { label: "Funnels", icon: <FilterAlt />, count: "6" },
-  { label: "Events", icon: <RocketLaunch />, count: "64" },
-  { label: "Reports", icon: <Assessment /> },
+  { label: "Dashboard", icon: <Dashboard /> },
 ];
 
 const sites = [
@@ -84,9 +78,6 @@ const sites = [
   { name: "docs.lumora.com", online: 24 },
   { name: "app.lumora.com", online: 8 },
 ];
-
-
-
 
 const theme = createTheme({
   palette: {
@@ -127,8 +118,6 @@ export default function AdminLayout() {
     [darkMode],
   );
 
-
-
   const openAccount = (event) => {
     setAccountAnchor(event.currentTarget);
   };
@@ -147,7 +136,7 @@ export default function AdminLayout() {
         bgcolor: "background.paper",
       }}
     >
-      {/* Brand */}
+      {/* Brand */}s
       <Box sx={{ p: 2, display: "flex", alignItems: "center", gap: 1.5 }}>
         <Avatar
           variant="rounded"
@@ -173,7 +162,6 @@ export default function AdminLayout() {
       </Box>
 
       <Divider />
-
       {/* Navigation */}
       <Box sx={{ flex: 1, overflowY: "auto", px: 1.5, py: 2 }}>
         <List disablePadding>
@@ -208,7 +196,7 @@ export default function AdminLayout() {
           ))}
         </List>
 
-        <Typography
+        {/* <Typography
           variant="caption"
           color="text.secondary"
           fontWeight={600}
@@ -262,7 +250,7 @@ export default function AdminLayout() {
               />
             </ListItemButton>
           ))}
-        </Box>
+        </Box> */}
       </Box>
 
       <Divider />
@@ -403,8 +391,26 @@ export default function AdminLayout() {
               </Button>
             </Toolbar>
           </AppBar>
+          <Box
+            component="main"
+            sx={{
+              minHeight: "100vh",
+              maxHeight: "100vh",
+              overflowY: "auto",
+              overflowX: "hidden",
 
-          <Outlet />
+              
+              // Hide scrollbar
+              scrollbarWidth: "none", // Firefox
+              msOverflowStyle: "none", // IE / Edge
+
+              "&::-webkit-scrollbar": {
+                display: "none", // Chrome / Safari
+              },
+            }}
+          >
+            <Outlet />
+          </Box>
         </Box>
       </Box>
     </ThemeProvider>
